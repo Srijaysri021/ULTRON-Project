@@ -1,4 +1,3 @@
-from hmac import compare_digest
 from pathlib import Path
 
 import streamlit as st
@@ -43,21 +42,6 @@ with st.container(key="hero"):
     st.title("JARVIS")
     st.markdown("Ask your documents. Explore the passages behind each answer.")
 
-password = settings.APP_PASSWORD.get_secret_value() if settings.APP_PASSWORD else ""
-if not password:
-    st.info("Set APP_PASSWORD in this project's .env or Streamlit Cloud secrets to open the workspace.")
-    st.stop()
-
-if not st.session_state.get("signed_in"):
-    with st.form("sign_in", clear_on_submit=True):
-        entered = st.text_input("Workspace password", type="password")
-        if st.form_submit_button("Open workspace", type="primary"):
-            if compare_digest(entered.encode(), password.encode()):
-                st.session_state.signed_in = True
-                st.rerun()
-            st.error("Incorrect workspace password.")
-    st.stop()
-
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
@@ -70,10 +54,6 @@ with st.sidebar:
     st.divider()
     if st.button("Clear chat", icon=":material/delete:", width="stretch"):
         st.session_state.messages = []
-    if st.button("Sign out", icon=":material/logout:", width="stretch"):
-        for key in ("signed_in", "messages", "pending_question"):
-            st.session_state.pop(key, None)
-        st.rerun()
 
 with st.expander("Index documents", icon=":material/upload_file:"):
     with st.form("index_documents", clear_on_submit=True):

@@ -11,7 +11,6 @@ class Settings(BaseSettings):
     COLLECTION_NAME: str = "jarvis-streamlit"
     GOOGLE_API_KEY: SecretStr | None = None
     GEMINI_MODEL: str = "gemini-3.5-flash-lite"
-    APP_PASSWORD: SecretStr | None = None
 
     model_config = SettingsConfigDict(
         env_file=Path(__file__).with_name(".env"),

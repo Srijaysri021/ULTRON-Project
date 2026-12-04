@@ -25,7 +25,6 @@ Fill in `.env`, then run:
 | `COLLECTION_NAME` | Defaults to `jarvis-streamlit`. Use an existing collection name to search previously indexed documents |
 | `GOOGLE_API_KEY` | Your Gemini API key. Required for chat |
 | `GEMINI_MODEL` | Gemini model available to your API key |
-| `APP_PASSWORD` | A strong password for the shared workspace |
 
 ## Deploy on Streamlit Community Cloud
 
@@ -39,15 +38,14 @@ QDRANT_API_KEY = "your-qdrant-key"
 COLLECTION_NAME = "jarvis-streamlit"
 GOOGLE_API_KEY = "your-gemini-key"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
-APP_PASSWORD = "your-strong-workspace-password"
 ```
 
 4. Click **Deploy**. See the [Streamlit Community Cloud deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
 
 ## Using the workspace
 
-- Sign in, open **Index documents**, choose your files, and click **Index in Qdrant**. Files are limited to 20 MB and 500,000 extracted characters each. Scanned PDFs need OCR first.
+- Open **Index documents**, choose your files, and click **Index in Qdrant**. Files are limited to 20 MB and 500,000 extracted characters each. Scanned PDFs need OCR first.
 - Uploads create the collection on first use. An existing collection must use the same `BAAI/bge-small-en-v1.5` model, a 384-dimensional unnamed cosine vector, and `source` and `text` payload fields.
 - Uploading the same file again upserts the same passages. Changed passages are added alongside earlier ones.
 - Each question retrieves up to three passages independently. Gemini receives the question and those passages. Chat history lives in the browser session.
-- Everyone with the workspace password shares access to the configured collection.
+- Anyone who can open the app can index documents and ask questions against the shared collection.
