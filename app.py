@@ -7,7 +7,7 @@ from rag import MAX_FILE_MB, answer, index_document
 from settings import get_settings
 
 
-st.set_page_config(page_title="JARVIS | Document Research", page_icon=":material/auto_awesome:")
+st.set_page_config(page_title="ULTRON | Document Research", page_icon=":material/smart_toy:")
 st.html(Path(__file__).with_name("style.css"))
 
 
@@ -26,6 +26,29 @@ def render_answer(message: dict) -> None:
                     st.divider()
 
 
+with st.container(key="hero"):
+    st.html("""
+        <section class="ultron-hero">
+            <div class="ultron-intro">
+                <h1>ULTRON</h1>
+                <p>Index documents, ask questions, and trace answers back to their sources.</p>
+            </div>
+            <div class="ultron-scene" aria-hidden="true">
+                <div class="ultron-grid"></div>
+                <div class="ultron-ring ultron-ring-outer"></div>
+                <div class="ultron-ring ultron-ring-inner"></div>
+                <div class="ultron-core">
+                    <div class="ultron-face front"></div>
+                    <div class="ultron-face back"></div>
+                    <div class="ultron-face right"></div>
+                    <div class="ultron-face left"></div>
+                    <div class="ultron-face top"></div>
+                    <div class="ultron-face bottom"></div>
+                </div>
+            </div>
+        </section>
+    """)
+
 try:
     # Loading Streamlit secrets exports top-level values as environment variables.
     try:
@@ -36,22 +59,6 @@ try:
 except ValidationError:
     st.error("Set QDRANT_URL in this project's .env or Streamlit Cloud secrets, then restart the app.")
     st.stop()
-
-with st.container(key="hero"):
-    st.html("""
-        <div class="jarvis-hero">
-            <div class="jarvis-intro">
-                <h1>JARVIS</h1>
-                <p>Ask your documents. Explore the passages behind each answer.</p>
-            </div>
-            <div class="jarvis-scene" aria-hidden="true">
-                <div class="jarvis-grid"></div>
-                <div class="jarvis-orbit jarvis-orbit-back"></div>
-                <div class="jarvis-orb"></div>
-                <div class="jarvis-orbit jarvis-orbit-front"></div>
-            </div>
-        </div>
-    """)
 
 if "messages" not in st.session_state:
     st.session_state.messages = []

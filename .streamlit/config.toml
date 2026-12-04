@@ -3,14 +3,14 @@ maxUploadSize = 20
 
 [theme]
 base = "dark"
-primaryColor = "#a3f5ff"
-backgroundColor = "#090e1c"
-secondaryBackgroundColor = "#141e34"
-textColor = "#edf5ff"
-borderColor = "#3b4c71"
+primaryColor = "#ff6b70"
+backgroundColor = "#100d11"
+secondaryBackgroundColor = "#21191f"
+textColor = "#fff1f3"
+borderColor = "#59414b"
 baseRadius = "large"
 showWidgetBorder = true
 
 [theme.sidebar]
-backgroundColor = "#0e1628"
-secondaryBackgroundColor = "#192540"
+backgroundColor = "#171117"
+secondaryBackgroundColor = "#271b23"

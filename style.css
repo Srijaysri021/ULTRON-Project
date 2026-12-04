@@ -1,45 +1,44 @@
-.jarvis-hero {
+.ultron-hero {
     position: relative;
     isolation: isolate;
     display: grid;
-    grid-template-columns: 1fr minmax(15rem, 42%);
+    grid-template-columns: 1fr minmax(12rem, 46%);
     align-items: center;
-    min-height: 20rem;
+    min-height: 23rem;
     padding: clamp(1.5rem, 5vw, 4rem);
     overflow: hidden;
-    border: 1px solid #465980;
-    border-radius: 1.75rem;
-    background:
-        radial-gradient(ellipse at 85% 40%, #293538 0%, transparent 47%),
-        radial-gradient(ellipse at 95% 90%, #302865 0%, transparent 68%),
-        linear-gradient(145deg, #172742, #0b1327 54%);
-    box-shadow: inset 0 1px 0 #a8c9ff44, 0 18px 42px #03061185;
+    border: 1px solid #814351;
+    border-radius: 1.5rem;
+    background: radial-gradient(ellipse at 76% 50%, #4b1823, transparent 57%),
+        linear-gradient(145deg, #261c24, #100d14 65%);
+    box-shadow: inset 0 1px 0 #f2d5de33, 0 18px 36px #0805098c;
 }
 
-.jarvis-intro {
+.ultron-intro {
+    position: relative;
     z-index: 1;
 }
 
-.jarvis-intro h1 {
+.ultron-intro h1 {
     margin: 0;
     padding: 0;
-    color: #f1f8ff;
-    font-size: clamp(3.1rem, 9vw, 6.4rem);
+    color: #fff1f3;
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
     font-weight: 850;
-    letter-spacing: -.075em;
+    letter-spacing: -.065em;
     line-height: 1.05;
-    text-shadow: 0 2px 0 #879dc0, 0 12px 28px #020513;
+    text-shadow: 0 2px #bd8895, 0 4px #683441, 0 12px 24px #000;
 }
 
-.jarvis-intro p {
-    max-width: 26ch;
+.ultron-intro p {
+    max-width: 32ch;
     margin: 1rem 0 0;
-    color: #c0d2eb;
-    font-size: clamp(1rem, 2.4vw, 1.25rem);
+    color: #e0cbd2;
     line-height: 1.55;
 }
 
-.jarvis-scene {
+.ultron-scene {
+    --core-radius: clamp(2rem, 5vw, 3.1rem);
     position: relative;
     display: grid;
     place-items: center;
@@ -48,55 +47,74 @@
     pointer-events: none;
 }
 
-.jarvis-grid {
+.ultron-grid {
     position: absolute;
-    inset: 45% -16% -35%;
-    opacity: .55;
-    background:
-        repeating-linear-gradient(90deg, #90aef24a 0 1px, transparent 1px 24px),
-        repeating-linear-gradient(0deg, #90aef24a 0 1px, transparent 1px 24px);
-    mask-image: radial-gradient(ellipse closest-side, #000 28%, transparent);
-    transform: rotateX(59deg);
+    inset: 35% -27% -34%;
+    background: repeating-linear-gradient(90deg, #ff6b7040 0 1px, transparent 1px 20px),
+        repeating-linear-gradient(0deg, #ff6b7040 0 1px, transparent 1px 20px);
+    mask-image: radial-gradient(ellipse closest-side, #000, transparent);
+    transform: translateY(3rem) rotateX(65deg);
 }
 
-.jarvis-orb {
-    width: clamp(8rem, 19vw, 13.5rem);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background:
-        radial-gradient(ellipse at 30% 23%, #f5ffff 0%, #c6ffffba 9%, transparent 33%),
-        radial-gradient(ellipse at 34% 42%, #70f3ff 0%, #426cc8 45%, #2c205e 70%, #080d28 83%);
-    box-shadow: inset -12px -14px 30px #040721b0, inset 0 -2px 8px #b0a0ff9c,
-        0 0 45px #6bacff65, 0 28px 32px #08091da8;
-    animation: jarvis-float 6s ease-in-out infinite;
-}
-
-.jarvis-orbit {
+.ultron-ring {
     position: absolute;
-    width: 94%;
-    max-width: 20rem;
+    width: min(95%, 16rem);
     aspect-ratio: 1;
-    border: 2px solid #adf9ffb0;
+    border: 2px solid #ff7980a0;
     border-radius: 50%;
-    box-shadow: 0 0 11px #8ab9ff80;
-    transform: rotateZ(-24deg) rotateX(68deg);
+    box-shadow: 0 0 14px #ff384d80, inset 0 0 14px #ff384d50;
 }
 
-.jarvis-orbit-front {
-    clip-path: inset(49% -1rem -1rem);
+.ultron-ring-outer { transform: rotateZ(-23deg) rotateX(62deg); }
+.ultron-ring-inner {
+    width: min(81%, 13rem);
+    border-style: dashed;
+    transform: rotateZ(31deg) rotateX(57deg);
 }
+
+.ultron-core {
+    position: relative;
+    width: calc(2 * var(--core-radius));
+    aspect-ratio: 1;
+    transform-style: preserve-3d;
+    transform: rotateX(-20deg) rotateY(35deg);
+    animation: ultron-spin 14s linear infinite;
+}
+
+.ultron-face {
+    position: absolute;
+    inset: 0;
+    border: 2px solid #a47580;
+    background: radial-gradient(circle, #fff0f1 0 6%, #fe5265 8% 15%,
+        #5c1323 19% 25%, #ff7585 28%, #211622 32%, transparent 43%),
+        linear-gradient(135deg, #6f606b, #28212a 48%, #140f16 51%, #4e3440);
+    box-shadow: inset 0 0 0 5px #211923, inset 0 0 18px #ff72744d, 0 0 16px #ff33482e;
+    backface-visibility: hidden;
+}
+
+.ultron-face.front { transform: translateZ(var(--core-radius)); }
+.ultron-face.back { transform: rotateY(180deg) translateZ(var(--core-radius)); }
+.ultron-face.right { transform: rotateY(90deg) translateZ(var(--core-radius)); }
+.ultron-face.left { transform: rotateY(-90deg) translateZ(var(--core-radius)); }
+.ultron-face.top { transform: rotateX(90deg) translateZ(var(--core-radius)); }
+.ultron-face.bottom { transform: rotateX(-90deg) translateZ(var(--core-radius)); }
 
 .st-key-summary_prompt button,
 .st-key-findings_prompt button {
     min-height: 3.4rem;
-    background: linear-gradient(155deg, #213353, #111b2e);
-    box-shadow: inset 0 1px 0 #a8c9ff30, 0 5px 0 #050914;
-    transition: transform .18s ease, border-color .18s ease;
+    background: linear-gradient(155deg, #35232d, #211921);
+    box-shadow: inset 0 1px 0 #f5cad733, 0 4px 0 #09060b;
+    transition: transform .18s ease;
 }
 
 .st-key-summary_prompt button:hover,
-.st-key-findings_prompt button:hover {
-    transform: translateY(-2px);
+.st-key-findings_prompt button:hover { transform: translateY(-2px); }
+
+[data-testid="stChatMessage"] {
+    background: linear-gradient(155deg, #231921, #171218);
+    border: 1px solid #59414b;
+    border-radius: 1rem;
+    box-shadow: 0 5px 12px #08050955;
 }
 
 [data-testid="stText"] {
@@ -104,32 +122,23 @@
     white-space: pre-wrap;
 }
 
-@keyframes jarvis-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+@keyframes ultron-spin {
+    from { transform: rotateX(-20deg) rotateY(35deg); }
+    to { transform: rotateX(-20deg) rotateY(395deg); }
 }
 
 @media (max-width: 600px) {
-    .jarvis-hero {
+    .ultron-hero {
         grid-template-columns: 1fr;
         min-height: auto;
         gap: .5rem;
     }
 
-    .jarvis-scene {
-        min-height: 10.5rem;
-    }
-
-    .jarvis-orbit {
-        max-width: 14rem;
-    }
+    .ultron-scene { min-height: 11rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .jarvis-orb {
-        animation: none;
-    }
-
+    .ultron-core { animation: none; }
     .st-key-summary_prompt button,
     .st-key-findings_prompt button {
         transition: none;
