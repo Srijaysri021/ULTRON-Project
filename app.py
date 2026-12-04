@@ -38,9 +38,20 @@ except ValidationError:
     st.stop()
 
 with st.container(key="hero"):
-    st.html('<span class="jarvis-mark" aria-hidden="true">✦</span>')
-    st.title("JARVIS")
-    st.markdown("Ask your documents. Explore the passages behind each answer.")
+    st.html("""
+        <div class="jarvis-hero">
+            <div class="jarvis-intro">
+                <h1>JARVIS</h1>
+                <p>Ask your documents. Explore the passages behind each answer.</p>
+            </div>
+            <div class="jarvis-scene" aria-hidden="true">
+                <div class="jarvis-grid"></div>
+                <div class="jarvis-orbit jarvis-orbit-back"></div>
+                <div class="jarvis-orb"></div>
+                <div class="jarvis-orbit jarvis-orbit-front"></div>
+            </div>
+        </div>
+    """)
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -90,9 +101,9 @@ starter = None
 if not st.session_state.messages:
     st.markdown("#### Start with a question")
     summary, findings = st.columns(2)
-    if summary.button("Summarize the document", icon=":material/summarize:", width="stretch"):
+    if summary.button("Summarize the document", key="summary_prompt", icon=":material/summarize:", width="stretch"):
         starter = "Summarize the main topic and purpose of the indexed document."
-    if findings.button("Explore the key findings", icon=":material/search:", width="stretch"):
+    if findings.button("Explore the key findings", key="findings_prompt", icon=":material/search:", width="stretch"):
         starter = "What are the main findings reported in the indexed document?"
 
 for message in st.session_state.messages:

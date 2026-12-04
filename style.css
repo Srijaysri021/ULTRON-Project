@@ -1,49 +1,138 @@
-.stMainBlockContainer {
-    max-width: 58rem;
-    padding-top: 3rem;
+.jarvis-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1fr minmax(15rem, 42%);
+    align-items: center;
+    min-height: 20rem;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    overflow: hidden;
+    border: 1px solid #465980;
+    border-radius: 1.75rem;
+    background:
+        radial-gradient(ellipse at 85% 40%, #293538 0%, transparent 47%),
+        radial-gradient(ellipse at 95% 90%, #302865 0%, transparent 68%),
+        linear-gradient(145deg, #172742, #0b1327 54%);
+    box-shadow: inset 0 1px 0 #a8c9ff44, 0 18px 42px #03061185;
 }
 
-.st-key-hero {
-    padding: clamp(1.25rem, 4vw, 2.75rem);
-    border: 1px solid #345768;
-    border-radius: 1.5rem;
-    background: radial-gradient(ellipse at 88% 0%, #245768, transparent 58%),
-        linear-gradient(145deg, #132d38, #101a27);
-    margin-bottom: 1.2rem;
+.jarvis-intro {
+    z-index: 1;
 }
 
-.st-key-hero h1 {
-    color: #f1f8fa;
-    font-size: clamp(2.65rem, 9vw, 5.25rem);
-    font-weight: 800;
-    letter-spacing: -.06em;
-    line-height: 1;
+.jarvis-intro h1 {
+    margin: 0;
+    padding: 0;
+    color: #f1f8ff;
+    font-size: clamp(3.1rem, 9vw, 6.4rem);
+    font-weight: 850;
+    letter-spacing: -.075em;
+    line-height: 1.05;
+    text-shadow: 0 2px 0 #879dc0, 0 12px 28px #020513;
 }
 
-.st-key-hero p {
-    color: #c7e4eb;
-    font-size: 1.05rem;
+.jarvis-intro p {
+    max-width: 26ch;
+    margin: 1rem 0 0;
+    color: #c0d2eb;
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
+    line-height: 1.55;
 }
 
-.jarvis-mark {
-    display: inline-grid;
+.jarvis-scene {
+    position: relative;
+    display: grid;
     place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    border: 1px solid #47727b;
-    border-radius: .8rem;
-    color: #8ef6d0;
-    background: #193945;
-    font-size: 1.4rem;
+    min-height: 15rem;
+    perspective: 650px;
+    pointer-events: none;
 }
 
-[data-testid="stChatMessage"] {
-    border: 1px solid rgba(120, 156, 168, .23);
-    border-radius: 1rem;
-    padding: .95rem;
+.jarvis-grid {
+    position: absolute;
+    inset: 45% -16% -35%;
+    opacity: .55;
+    background:
+        repeating-linear-gradient(90deg, #90aef24a 0 1px, transparent 1px 24px),
+        repeating-linear-gradient(0deg, #90aef24a 0 1px, transparent 1px 24px);
+    mask-image: radial-gradient(ellipse closest-side, #000 28%, transparent);
+    transform: rotateX(59deg);
+}
+
+.jarvis-orb {
+    width: clamp(8rem, 19vw, 13.5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 30% 23%, #f5ffff 0%, #c6ffffba 9%, transparent 33%),
+        radial-gradient(ellipse at 34% 42%, #70f3ff 0%, #426cc8 45%, #2c205e 70%, #080d28 83%);
+    box-shadow: inset -12px -14px 30px #040721b0, inset 0 -2px 8px #b0a0ff9c,
+        0 0 45px #6bacff65, 0 28px 32px #08091da8;
+    animation: jarvis-float 6s ease-in-out infinite;
+}
+
+.jarvis-orbit {
+    position: absolute;
+    width: 94%;
+    max-width: 20rem;
+    aspect-ratio: 1;
+    border: 2px solid #adf9ffb0;
+    border-radius: 50%;
+    box-shadow: 0 0 11px #8ab9ff80;
+    transform: rotateZ(-24deg) rotateX(68deg);
+}
+
+.jarvis-orbit-front {
+    clip-path: inset(49% -1rem -1rem);
+}
+
+.st-key-summary_prompt button,
+.st-key-findings_prompt button {
+    min-height: 3.4rem;
+    background: linear-gradient(155deg, #213353, #111b2e);
+    box-shadow: inset 0 1px 0 #a8c9ff30, 0 5px 0 #050914;
+    transition: transform .18s ease, border-color .18s ease;
+}
+
+.st-key-summary_prompt button:hover,
+.st-key-findings_prompt button:hover {
+    transform: translateY(-2px);
 }
 
 [data-testid="stText"] {
     overflow-wrap: anywhere;
     white-space: pre-wrap;
+}
+
+@keyframes jarvis-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 600px) {
+    .jarvis-hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: .5rem;
+    }
+
+    .jarvis-scene {
+        min-height: 10.5rem;
+    }
+
+    .jarvis-orbit {
+        max-width: 14rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jarvis-orb {
+        animation: none;
+    }
+
+    .st-key-summary_prompt button,
+    .st-key-findings_prompt button {
+        transition: none;
+        transform: none;
+    }
 }
