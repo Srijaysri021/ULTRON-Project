@@ -4,7 +4,7 @@ Index PDF, TXT, and Markdown documents in Qdrant, then ask questions and inspect
 ## 🎬 ULTRON – 3D Project Demo
 
 <p align="center">
-  <img src="./ULTRON-demo.gif" width="100%" alt="ULTRON 3D Demo"/>
+  <img src="./ULTRON%20-demo.gif" width="100%" alt="ULTRON 3D Demo"/>
 </p>
 
 ---
