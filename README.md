@@ -1,7 +1,13 @@
 # ULTRON Document Research
 
 Index PDF, TXT, and Markdown documents in Qdrant, then ask questions and inspect the passages behind each answer.
+## 🎬 ULTRON – 3D Project Demo
 
+<p align="center">
+  <img src="./ULTRON-demo.gif" width="100%" alt="ULTRON 3D Demo"/>
+</p>
+
+---
 ## Run locally
 
 From this folder in PowerShell, use Python 3.12 or later.
